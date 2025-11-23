@@ -1,4 +1,5 @@
 "use client"
+import Image from "next/image";
 import style from "@/styles/DraftPage.module.css";
 import { calculateSuggestion } from "@/lib/draftLogic";
 
@@ -18,7 +19,13 @@ export default function SuggestionPanel({ heroes, bans, allies, enemies, pickedL
                         : hero.score.toFixed(1);
                     return (
                         <div key={hero.heroId} className={style.suggestedHero}>
-                            <img src={heroes[hero.heroId - 1].icons.round} alt={heroes[hero.heroId - 1].name} />
+                            <Image 
+                                src={heroes[hero.heroId - 1].icons.round} 
+                                alt={heroes[hero.heroId - 1].name}
+                                width={60}
+                                height={60}
+                                unoptimized
+                            />
                             <div className={style.heroDescription}>
                                 <p>{heroes[hero.heroId - 1].name}</p>
 

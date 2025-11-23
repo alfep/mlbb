@@ -9,6 +9,7 @@ export default function DraftPage() {
     const [lane, setLane] = useState("");
     const [heroes, setHeroes] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
 
     const [banSlots, setBanSlots] = useState(Array(10).fill(null));
     const [allySlots, setAllySlots] = useState(Array(5).fill(null));
@@ -23,11 +24,16 @@ export default function DraftPage() {
     const [errorMessage, setErrorMessage] = useState("");
 
     useEffect(() => {
+        setIsMounted(true);
         fetch("/data/heroes_draft_data.json")
             .then(res => res.json())
             .then(data => setHeroes(data))
             .catch(err => console.error(err))
     }, []);
+
+    if (!isMounted) {
+        return null;
+    }
 
     function closePopUp() {
         setIsModalOpen(false);

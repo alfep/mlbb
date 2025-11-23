@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import style from "@/styles/DraftPage.module.css";
 
 export default function HeroSearchModal({ isModalOpen, closePopUp, heroes, handleHeroSelect }) {
@@ -48,10 +49,13 @@ export default function HeroSearchModal({ isModalOpen, closePopUp, heroes, handl
                                 console.log(hero.id)
                             }}
                         >
-                            <img
+                            <Image
                                 src={hero.icons.round}
                                 alt={hero.name}
                                 className={style.heroIcon}
+                                width={50}
+                                height={50}
+                                unoptimized
                             />
                             <div className={style.heroName}>
                                 {hero.name}
